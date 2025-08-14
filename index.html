@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roman Empire Timeline Map</title>
+<style>
+  body { font-family:sans-serif; text-align:center; margin:0; padding:0; background:#f0f0f0; }
+  svg { width:90%; height:auto; border:1px solid #ccc; background:#eef; display:block; margin:10px auto; }
+  .polygon { opacity:0.5; stroke:black; stroke-width:1; }
+  .battle { fill:red; cursor:pointer; }
+  #sliderContainer { margin:10px; }
+  #infoBox { margin:5px; font-weight:bold; }
+</style>
+</head>
+<body>
+
+<h2>Roman Empire Timeline Map</h2>
+<div id="sliderContainer">
+  <input type="range" min="-800" max="1453" step="1" value="-800" id="yearSlider">
+  <span id="yearLabel">800 BCE</span>
+</div>
+<div id="infoBox">Etruscan civilization</div>
+
+<svg id="map" viewBox="0 0 1000 600">
+  <!-- Background outline of Europe/Mediterranean -->
+  <image href="https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Europe_blank_map.svg/1024px-Europe_blank_map.svg.png" x="0" y="0" width="1000" height="600" />
+
+  <!-- Roman Empire Polygon -->
+  <polygon id="roman" class="polygon" fill="purple" points=""></polygon>
+  <!-- Other civilizations -->
+  <polygon id="carthage" class="polygon" fill="brown" points=""></polygon>
+  <polygon id="gauls" class="polygon" fill="green" points=""></polygon>
+  <polygon id="parthians" class="polygon" fill="orange" points=""></polygon>
+  <polygon id="gallic" class="polygon" fill="darkblue" points=""></polygon>
+  <!-- Battle markers -->
+  <circle id="battle" class="battle" cx="0" cy="0" r="5" visibility="hidden"></circle>
+</svg>
+
+<script>
+// Roman Empire polygon points (SVG coordinates, rough approximation)
+const romanData = [
+  {year:-800, points:"420,180 430,200 400,220 390,200",
